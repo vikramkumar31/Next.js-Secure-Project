@@ -1,0 +1,56 @@
+import { NextResponse } from "next/server"
+import bcrypt from "bcryptjs"
+import { signUpSchema } from "@/lib/validations"
+import { prisma } from "@/lib/db"
+
+export async function POST(request) {
+  try {
+    const body = await request.json()
+    const { name, email, password } = signUpSchema.parse(body)
+
+    // Check if user already exists
+    const existingUser = await prisma.user.findUnique({
+      where: { email }
+    })
+
+    if (existingUser) {
+      return NextResponse.json(
+        { error: "User already exists" },
+        { status: 400 }
+      )
+    }
+
+    // Hash password
+    const hashedPassword = await bcrypt.hash(password, 12)
+
+    // Create user
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email,
+        password: hashedPassword,
+      }
+    })
+
+    // Remove password from response
+    const { password: _, ...userWithoutPassword } = user
+
+    return NextResponse.json(
+      { message: "User created successfully", user: userWithoutPassword },
+      { status: 201 }
+    )
+  } catch (error) {
+    if (error.name === 'ZodError') {
+      return NextResponse.json(
+        { error: "Invalid input", details: error.errors },
+        { status: 400 }
+      )
+    }
+
+    console.error("Registration error:", error)
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    )
+  }
+}

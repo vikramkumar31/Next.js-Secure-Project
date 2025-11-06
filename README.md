@@ -1,36 +1,177 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next.js Secure Project
 
-## Getting Started
+A modern, secure web application built with Next.js 15, featuring authentication, data validation, and security best practices.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Secure Authentication**: Multi-provider authentication with NextAuth.js (Google, GitHub, Credentials)
+- **Data Protection**: Password hashing with bcrypt, input validation with Zod
+- **User Management**: Complete user registration, login, and profile management
+- **Role-Based Access Control**: Admin and user roles with protected routes
+- **Modern UI**: Built with TailwindCSS and custom components
+- **Database Integration**: PostgreSQL with Prisma ORM
+- **Security Headers**: Configured security middleware
+- **Input Validation**: Server and client-side validation with Zod
+- **Testing**: Jest and Testing Library setup
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15.5.3
+- **React**: React 19
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: NextAuth.js
+- **Styling**: TailwindCSS 4.0
+- **Validation**: Zod
+- **Testing**: Jest, Testing Library
+- **Icons**: Lucide React
+- **Form Handling**: React Hook Form
+
+## 🚦 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- PostgreSQL database
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd Next.js-Secure-Project
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   
+   Fill in your environment variables in `.env.local`:
+   - Database URL
+   - NextAuth configuration
+   - OAuth provider credentials
+   - Email configuration
+
+4. **Set up the database**
+   ```bash
+   npm run db:migrate
+   npm run db:generate
+   ```
+
+5. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+6. **Open your browser**
+   Visit [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+```
+├── prisma/
+│   └── schema.prisma          # Database schema
+├── src/
+│   ├── app/                   # Next.js app router
+│   │   ├── api/               # API routes
+│   │   ├── auth/              # Authentication pages
+│   │   ├── dashboard/         # Protected dashboard
+│   │   └── posts/             # Posts functionality
+│   ├── components/            # Reusable UI components
+│   │   └── ui/                # Base UI components
+│   ├── lib/                   # Utility functions
+│   │   ├── auth.js            # NextAuth configuration
+│   │   ├── db.js              # Database connection
+│   │   ├── utils.js           # Utility functions
+│   │   └── validations.js     # Zod schemas
+│   └── middleware.js          # Security middleware
+├── __tests__/                 # Test files
+└── public/                    # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔐 Security Features
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- **Password Security**: Bcrypt hashing with salt rounds
+- **Input Validation**: Zod schemas for all forms
+- **CSRF Protection**: Built-in NextAuth CSRF protection  
+- **Secure Headers**: Security middleware configuration
+- **Route Protection**: Middleware-based route protection
+- **SQL Injection Prevention**: Prisma ORM parameterized queries
+- **XSS Prevention**: React built-in XSS protection
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧪 Testing
 
-## Learn More
+Run the test suite:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+npm run test:watch
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📊 Database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application uses PostgreSQL with Prisma ORM. Key models:
 
-## Deploy on Vercel
+- **User**: User accounts with authentication
+- **Post**: User-generated content
+- **Account**: OAuth account linking
+- **Session**: User sessions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔧 API Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `POST /api/auth/register` - User registration
+- `GET/POST /api/posts` - Posts CRUD operations
+- `/api/auth/[...nextauth]` - NextAuth endpoints
+
+## 🎨 UI Components
+
+Built with a custom design system using TailwindCSS:
+
+- Button variants and sizes
+- Form components (Input, Label)
+- Card layouts
+- Responsive navigation
+- Loading states
+
+## 🚀 Deployment
+
+### Environment Variables
+
+Set up the following environment variables in production:
+
+```env
+DATABASE_URL=your-production-database-url
+NEXTAUTH_URL=your-production-url
+NEXTAUTH_SECRET=your-production-secret
+# OAuth credentials
+# Email configuration
+```
+
+### Build and Deploy
+
+```bash
+npm run build
+npm start
+```
+
+## 📝 License
+
+This project is licensed under the MIT License.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📞 Support
+
+For support, email [your-email] or open an issue on GitHub.
